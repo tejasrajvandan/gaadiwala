@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gaadiwala Amravati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident local dealer, straight-talking, trustworthy
+   IDEA: a showroom stock board, each car wears a windshield sticker
+   PICTURE: real stock photos fanned like cards on the lot, wheel emblem
+   COLOUR and TYPE: charcoal + white from the logo, brass wheel gold as accent; Archivo
+   LAYOUT: owner strip, nav, hero lot, stock grid, sell form, about, contact, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111214);--alt:light-dark(#f2f1ee,#1a1b1e);--ink:light-dark(#15171a,#f1efe9);
+--mute:light-dark(#5d6168,#a5a8ae);--line:light-dark(#dedcd6,#2c2e33);--char:#15171a;--gold:#c08e2b;--gold2:light-dark(#8a6418,#e0b358);--card:light-dark(#fff,#1d1f23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px;font-weight:800}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.owner{background:var(--char);color:#eee;font-size:14px;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.owner b{color:var(--gold)}.owner a{text-decoration:none;white-space:nowrap}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:19px;line-height:1}
+.brand small{display:block;font-weight:600;font-size:12px;color:var(--mute);margin-top:3px}
+.brand svg{width:46px;height:46px;flex:none}
+nav.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.links a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav.links a.on{background:var(--char);color:#fff}
+:root[data-theme=dark] nav.links a.on{background:var(--gold);color:#111}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);font:700 16px Archivo,sans-serif;text-decoration:none;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.p{background:var(--gold);border-color:var(--gold);color:#16120a}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.page{display:none}.page.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:18px;color:var(--mute);max-width:34em}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.lot{position:relative;height:clamp(340px,40vw,470px)}
+.lot figure{position:absolute;margin:0;width:46%;aspect-ratio:283/334;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);border:5px solid var(--card);background:var(--alt)}
+.lot img{width:100%;height:100%;object-fit:cover;display:block}
+.lot .a{left:0;top:12%;transform:rotate(-6deg)}.lot .b{left:27%;top:0;z-index:2}.lot .c{right:0;top:14%;transform:rotate(5deg)}
+.lot .tag{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);background:var(--char);color:#fff;padding:12px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;white-space:nowrap;font-weight:700}
+.lot .tag svg{width:30px;height:30px}
+.strip{background:var(--char);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts div{border-left:3px solid var(--gold);padding-left:14px}.facts b{display:block;font-size:19px}.facts span{color:#b9bcc2;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.car .ph{position:relative;aspect-ratio:4/4.2;background:var(--alt)}.car img{width:100%;height:100%;object-fit:cover;display:block}
+.sticker{position:absolute;left:10px;top:10px;background:#fff;color:#15171a;border-radius:8px;padding:5px 9px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.sticker.sold{background:var(--gold);color:#16120a}
+.car .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.car .meta{color:var(--mute);font-size:14px}
+.car .pr{font-weight:800;margin-top:auto;padding-top:6px}
+.car .bd .btn{min-height:44px;font-size:15px;margin-top:8px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select,textarea{width:100%;font:16px Archivo,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.search{max-width:260px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#16120a;font-weight:900;margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{display:none;background:var(--alt);border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px}
+.ok.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sig{display:flex;gap:16px;align-items:center;margin-top:22px;padding:18px;border-radius:14px;background:var(--alt)}
+.sig .av{width:58px;height:58px;border-radius:50%;background:var(--char);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.sig b{display:block;font-size:18px}.sig span{color:var(--mute);font-size:14px}
+.clist{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.clist li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:12px 0}
+.clist span{color:var(--mute)}.clist a{font-weight:700;white-space:nowrap}
+.sold-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+.sold-row img{width:100%;border-radius:14px;display:block}
+footer{background:var(--char);color:#cfd1d5;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer b{color:#fff}footer .g{color:var(--gold)}
+.wa{position:fixed;right:16px;bottom:16px;z-index:9;background:#1f9d55;color:#fff;border-radius:999px;padding:0 18px;min-height:52px;display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+@media(prefers-reduced-motion:no-preference){.page.on{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav.links{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}nav.links a{flex:none}.f2,.sold-row{grid-template-columns:minmax(0,1fr)}.search{max-width:none}.lot .tag{font-size:14px;padding:10px 12px}.wa span{display:none}.owner{font-size:13px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="wheel" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="48" fill="#15171a"/><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="50" cy="50" r="24" fill="#c08e2b"/><circle cx="50" cy="50" r="18" fill="#15171a"/>
+<g fill="#c08e2b"><circle cx="50" cy="50" r="6"/><rect x="47.5" y="32" width="5" height="36" rx="2"/><rect x="47.5" y="32" width="5" height="36" rx="2" transform="rotate(60 50 50)"/><rect x="47.5" y="32" width="5" height="36" rx="2" transform="rotate(120 50 50)"/></g>
+<path id="arc" d="M14 50a36 36 0 0 1 72 0" fill="none"/><path id="arc2" d="M18 54a32 32 0 0 0 64 0" fill="none"/>
+<text font-family="Archivo" font-weight="900" font-size="10" fill="#fff" letter-spacing="1"><textPath href="#arc" startOffset="50%" text-anchor="middle">THE</textPath></text>
+<text font-family="Archivo" font-weight="900" font-size="9" fill="#fff" letter-spacing="1"><textPath href="#arc2" startOffset="50%" text-anchor="middle">GAADIWALA</textPath></text>
+</symbol></defs></svg>
+
+<div class="owner"><span>Owner: <b>Atharva Shyam Jawarkar</b> · Pre-owned cars &amp; bikes, Amravati</span><a href="tel:+919403609195">Call 9403609195</a></div>
+<header><div class="nav">
+<a class="brand" href="#home"><svg><use href="#wheel"/></svg><span>The Gaadiwala<small>Amravati · by Atharva Jawarkar</small></span></a>
+<nav class="links" id="links"><a href="#home">Home</a><a href="#cars">Cars in stock</a><a href="#sell">Sell your car</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<section class="page" id="p-home">
+ <div class="band"><div class="wrap hero">
+  <div>
+   <h1>Pre-owned cars in Amravati, checked before they reach you</h1>
+   <p class="lead">Every car and bike at The Gaadiwala is inspected for quality and reliability. Buy, sell or exchange, all handled personally by Atharva Shyam Jawarkar.</p>
+   <div class="row"><a class="btn p" href="#cars">See cars in stock</a><a class="btn" href="#sell">Sell your car</a></div>
+  </div>
+  <div class="lot" aria-label="Cars from current stock">
+   <figure class="a"><img src="img/scorpio-n.jpg" alt="Mahindra Scorpio N"></figure>
+   <figure class="b"><img src="img/alcazar.jpg" alt="Hyundai Alcazar"></figure>
+   <figure class="c"><img src="img/fortuner.jpg" alt="Toyota Fortuner"></figure>
+   <div class="tag"><svg><use href="#wheel"/></svg>Inspected · MH-27 Amravati</div>
+  </div>
+ </div></div>
+ <div class="band strip"><div class="wrap facts">
+  <div><b>Cars &amp; bikes</b><span>Hatchbacks, sedans, SUVs and MUVs</span></div>
+  <div><b>Rigorous inspection</b><span>Quality checked before listing</span></div>
+  <div><b>Buy &amp; sell</b><span>Sales and purchase under one roof</span></div>
+  <div><b>Owner-run</b><span>Deal directly with Atharva</span></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="head"><h2>Fresh on the lot</h2><a class="btn" href="#cars">View all cars</a></div>
+  <div class="grid" id="featured"></div>
+ </div></div>
+ <div class="band" style="background:var(--alt)"><div class="wrap sold-row">
+  <img src="img/city-token.jpg" alt="Honda City ZX 2022 token received">
+  <div><h2>Recently sold: Honda City ZX (i-VTEC) 2022</h2><p class="lead">Token received and handed over. Good cars move fast here, so call early when you see one you like.</p><a class="btn p" href="tel:+919403609195">Call 9403609195</a></div>
+ </div></div>
+</section>
+
+<section class="page" id="p-cars">
+ <div class="band"><div class="wrap">
+  <div class="head"><div><h1>Cars in stock</h1><p class="lead" style="margin:0">Tap Enquire to message Atharva on WhatsApp about any car.</p></div>
+  <input class="search" id="q" type="search" placeholder="Search model or brand" aria-label="Search cars"></div>
+  <div class="filters" id="chips" style="margin-bottom:22px"></div>
+  <div class="grid" id="all"></div>
+  <p class="note">Demo listings built from The Gaadiwala's Instagram photos. Year, km, fuel and price to be filled in by the dealer.</p>
+ </div></div>
+</section>
+
+<section class="page" id="p-sell">
+ <div class="band"><div class="wrap two">
+  <div>
+   <h1>Sell or exchange your car</h1>
+   <p class="lead">Share a few details and Atharva will call you back with a fair offer. No middlemen, no running around.</p>
+   <div class="steps" style="grid-template-columns:minmax(0,1fr);margin-top:22px">
+    <div><h3>Send your car details</h3>Model, year and km driven, through the form or WhatsApp.</div>
+    <div><h3>Free inspection</h3>We check the car in person in Amravati.</div>
+    <div><h3>Get paid</h3>Agree on the price and paperwork is handled for you.</div>
+   </div>
+  </div>
+  <form id="sellf" novalidate>
+   <h3>Your car details</h3>
+   <label>Your name<input id="sn" required autocomplete="name"></label>
+   <label>Mobile number<input id="sp" required inputmode="tel" autocomplete="tel"></label>
+   <div class="f2"><label>Car model<input id="sm" required placeholder="e.g. Maruti Swift"></label>
+   <label>Year<select id="sy"></select></label></div>
+   <div class="f2"><label>Km driven<input id="sk" inputmode="numeric" placeholder="e.g. 45000"></label>
+   <label>Fuel<select id="sf"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option></select></label></div>
+   <label>Anything else?<textarea id="sx" rows="3" placeholder="Owners, insurance, condition"></textarea></label>
+   <button class="btn p" type="submit">Send details on WhatsApp</button>
+   <div class="ok" id="ok" role="status"></div>
+  </form>
+ </div></div>
+</section>
+
+<section class="page" id="p-about">
+ <div class="band"><div class="wrap two">
+  <div>
+   <h1>About The Gaadiwala</h1>
+   <p class="lead">The Gaadiwala is an Amravati dealership for pre-owned cars and bikes, started and run by Atharva Shyam Jawarkar.</p>
+   <p>We deal in both sales and purchase. Every vehicle is inspected for quality and reliability before it is listed, and every buyer and seller deals with the owner directly, from the first call to the final handover.</p>
+   <div class="sig"><div class="av">AJ</div><div><b>Atharva Shyam Jawarkar</b><span>Founder &amp; Owner, The Gaadiwala Amravati</span></div></div>
+  </div>
+  <div class="steps" style="grid-template-columns:minmax(0,1fr)">
+   <div><h3>Inspected stock</h3>Cars are checked for quality and reliability before sale.</div>
+   <div><h3>Fair pricing</h3>Honest prices for buyers, fair offers for sellers.</div>
+   <div><h3>Local and personal</h3>MH-27 cars, Amravati service, one person accountable.</div>
+  </div>
+ </div></div>
+</section>
+
+<section class="page" id="p-contact">
+ <div class="band"><div class="wrap two">
+  <div>
+   <h1>Visit or call The Gaadiwala</h1>
+   <p class="lead">Call, WhatsApp or DM on Instagram. Atharva replies personally.</p>
+   <div class="sig"><div class="av">AJ</div><div><b>Atharva Shyam Jawarkar</b><span>Owner · The Gaadiwala Amravati</span></div></div>
+  </div>
+  <div class="card"><ul class="clist">
+   <li><span>Phone</span><a href="tel:+919403609195">9403609195</a></li>
+   <li><span>WhatsApp</span><a href="https://wa.me/919403609195">Chat on WhatsApp</a></li>
+   <li><span>Email</span><a href="mailto:atharvajawarkar@gmail.com">atharvajawarkar@gmail.com</a></li>
+   <li><span>Instagram</span><a href="https://www.instagram.com/the_gaadiwala_/">@the_gaadiwala_</a></li>
+   <li><span>City</span><b>Amravati, Maharashtra</b></li>
+  </ul></div>
+ </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <div><b>The Gaadiwala Amravati</b><br>Pre-owned cars &amp; bikes · Sales and purchase</div>
+ <div>Owner: <b class="g">Atharva Shyam Jawarkar</b><br>Call 9403609195 · atharvajawarkar@gmail.com</div>
+</div></footer>
+<a class="wa" href="https://wa.me/919403609195" aria-label="WhatsApp Atharva"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg><span>WhatsApp</span></a>
+
+<script>
+{
+const cars=[
+['Hyundai Alcazar','Hyundai','SUV','alcazar','7-seater SUV'],
+['Mahindra Scorpio N','Mahindra','SUV','scorpio-n','Bold SUV, MH-27'],
+['Toyota Fortuner','Toyota','SUV','fortuner','Premium 4x2 SUV'],
+['Tata Harrier','Tata','SUV','harrier','Dark grey, MH-27'],
+['Ford EcoSport','Ford','SUV','ecosport','2019 · 1st owner · Diesel'],
+['Hyundai Venue','Hyundai','SUV','venue','Compact SUV'],
+['Toyota Innova Crysta','Toyota','MUV','innova-black','7/8-seater family MUV'],
+['Honda WR-V','Honda','SUV','wrv','Crossover, MH-27'],
+['Honda City','Honda','Sedan','city','Sedan, MH-27'],
+['Honda Amaze','Honda','Sedan','amaze','Compact sedan'],
+['Volkswagen Vento','Volkswagen','Sedan','vento','Sedan, MH-27'],
+['Maruti Dzire','Maruti','Sedan','dzire-silver','Compact sedan'],
+['Maruti Dzire','Maruti','Sedan','dzire-bronze','Compact sedan, bronze'],
+['Hyundai Verna','Hyundai','Sedan','verna-w','Fluidic Verna, white'],
+['Hyundai Verna','Hyundai','Sedan','verna-grey','Fluidic Verna, grey'],
+['Hyundai Verna','Hyundai','Sedan','verna-w2','Fluidic Verna, white'],
+['Chevrolet Sail','Chevrolet','Sedan','sail','Sedan, MH-27'],
+['Maruti Swift','Maruti','Hatchback','swift','Hatchback, silver'],
+['Maruti Wagon R','Maruti','Hatchback','wagonr','Hatchback, white']];
+const types=['All','SUV','MUV','Sedan','Hatchback'];
+let type='All',q='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=c=>{const t=encodeURIComponent(`Hi Atharva, I'm interested in the ${c[0]} (${c[4]}) listed on The Gaadiwala website.`);
+return `<article class="car"><div class="ph"><img loading="lazy" src="img/${c[3]}.jpg" alt="${esc(c[0])}"><span class="sticker">✓ Inspected</span></div>
+<div class="bd"><h3>${esc(c[0])}</h3><div class="meta">${esc(c[2])} · ${esc(c[4])}</div><div class="pr">Price on call</div>
+<a class="btn p" href="https://wa.me/919403609195?text=${t}">Enquire on WhatsApp</a></div></article>`};
+document.getElementById('featured').innerHTML=cars.slice(0,4).map(card).join('');
+const all=document.getElementById('all'),chips=document.getElementById('chips');
+const render=()=>{const r=cars.filter(c=>(type==='All'||c[2]===type)&&(c[0]+' '+c[1]).toLowerCase().includes(q));
+all.innerHTML=r.length?r.map(card).join(''):'<div class="empty">No cars match. Call 9403609195, Atharva can source one for you.</div>';
+chips.innerHTML=types.map(t=>`<button class="chip${t===type?' on':''}" data-t="${t}">${t} (${t==='All'?cars.length:cars.filter(c=>c[2]===t).length})</button>`).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){type=b.dataset.t;render()}});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+render();
+const sy=document.getElementById('sy');for(let y=2025;y>=2008;y--)sy.insertAdjacentHTML('beforeend',`<option>${y}</option>`);
+document.getElementById('sellf').addEventListener('submit',e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value.trim(),ok=document.getElementById('ok');
+if(!v('sn')||!v('sp')||!v('sm')){ok.textContent='Please fill in your name, mobile number and car model.';ok.classList.add('on');return}
+const msg=`Hi Atharva, I want to sell my car.\nName: ${v('sn')}\nMobile: ${v('sp')}\nCar: ${v('sm')} (${v('sy')}, ${v('sf')})\nKm: ${v('sk')||'-'}\n${v('sx')}`;
+ok.innerHTML='';const a=document.createElement('a');a.href='https://wa.me/919403609195?text='+encodeURIComponent(msg);a.textContent='Tap here to open WhatsApp with your details';a.style.fontWeight='800';
+ok.append('Details ready. ',a,'. Or call 9403609195.');ok.classList.add('on')});
+const pages=['home','cars','sell','about','contact'];
+const route=()=>{const h=location.hash.slice(1),p=pages.includes(h)?h:'home';
+pages.forEach(n=>document.getElementById('p-'+n).classList.toggle('on',n===p));
+document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
+if(pages.includes(h))window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
